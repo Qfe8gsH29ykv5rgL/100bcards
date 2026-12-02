@@ -6,7 +6,7 @@
 
 | 版本 | 在线地址 | 说明 |
 | --- | --- | --- |
-| 新版 | <https://eric-thy.github.io/100bcards/> | 市场把所有卡包摆在一起，随时领取、不限次数；礼物不限量；底部「说明」 |
+| 新版 | <https://eric-thy.github.io/100bcards/> | 市场把所有卡包摆在一起，随时领取、不限次数；礼物不限量 |
 | 原版 | <https://eric-thy.github.io/100bcards/original/> | 市场按时间轮换货架，礼物每日有上限 |
 
 ## 功能
