@@ -1239,6 +1239,10 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
 .market-row .claim{height:30px;border-radius:15px;font-size:11.5px;letter-spacing:.1em;text-indent:0;color:#f6efdf;background:linear-gradient(180deg,#3a3152,#1f1933);box-shadow:inset 0 1px 0 #ffffff2e}
 .about-copy p{margin:0 0 10px}
 .about-copy code{font:700 12px ui-monospace,Menlo,Consolas,monospace;color:#8a5a1c;word-break:break-all}
+.dialog-body .data-summary{margin:0 0 10px;font-size:12px;color:#7a7080}
+.dialog-body .data-box{height:auto;min-height:70px;max-height:150px;font:600 11.5px/1.55 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;resize:vertical;overflow:auto;word-break:break-all}
+.dialog-body .claim.danger{background:linear-gradient(180deg,#b0443a,#7d2a22);box-shadow:inset 0 0 0 1px #ffb4a866,inset 0 1px 0 #ffffff26}
+.dialog-body .claim.danger.armed{background:linear-gradient(180deg,#d24a3d,#93271e);animation:none}
 /* ---------- 连抽版 ---------- */
 .draw-row{display:flex;gap:8px;justify-content:center;width:min(100%,330px);margin:12px auto 2px;padding:0 4px}
 .draw-btn{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:7px 12px;border:0;border-radius:12px;font:inherit;color:#f6efdf;background:linear-gradient(180deg,#3b3354,#211b33);box-shadow:inset 0 0 0 1px #d9b97a66,inset 0 1px 0 #ffffff26,0 6px 12px -10px #1d1830;transition:transform .18s var(--ease),opacity .18s}
@@ -1393,7 +1397,7 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
       <button type="button" class="entry" id="trophyButton"><span class="entry-icon" data-entry="trophy"></span><span>奖杯</span></button>
       <button type="button" class="entry" id="marketButton"><span class="entry-icon" data-entry="market"></span><span>市场</span></button>
     </nav>
-    <div class="home-foot"><div class="foot-left"><button type="button" class="about-button" id="aboutButton" aria-label="About"></button><button type="button" class="lang-button" id="langButton" aria-label="语言"></button><button type="button" class="multi-switch" id="multiSwitch" role="switch" aria-checked="true" aria-label="连抽"><span id="multiSwitchText">连抽</span><i></i></button></div><p class="counter" id="homeCount"></p><button type="button" class="lang-button gift-button" id="giftButton" aria-label="礼物"><span class="gift-color-icon" data-entry="gift"></span><span>礼物</span></button></div>
+    <div class="home-foot"><div class="foot-left"><button type="button" class="about-button" id="aboutButton" aria-label="About"></button><button type="button" class="about-button" id="dataButton" aria-label="存档数据"></button><button type="button" class="lang-button" id="langButton" aria-label="语言"></button><button type="button" class="multi-switch" id="multiSwitch" role="switch" aria-checked="true" aria-label="连抽"><span id="multiSwitchText">连抽</span><i></i></button></div><p class="counter" id="homeCount"></p><button type="button" class="lang-button gift-button" id="giftButton" aria-label="礼物"><span class="gift-color-icon" data-entry="gift"></span><span>礼物</span></button></div>
   </footer>
 </div>
 <div class="flash" id="flash" aria-hidden="true"></div>
@@ -14097,6 +14101,85 @@ byId('aboutButton').addEventListener('click',()=>{
   sfx('nav');
   showAbout();
 });
+
+/* ---------- 存档数据：导出 / 导入 / 清除 ---------- */
+const EN=LANG==='en';
+const TXT=(zh,en)=>LANG==='en'?en:zh;
+const paintDataButton=()=>{const button=byId('dataButton');button.innerHTML=icon('file');button.setAttribute('aria-label',TXT('存档数据','Save data'));};
+document.addEventListener('langchange',paintDataButton);
+let dataClearArmed=false;
+function saveSummary(){
+  return TXT(`已收录 ${save.keys.length} 张卡 · 等级 ${save.level.lv} · 已开启 ${save.draws} 包`,`${save.keys.length} cards · level ${save.level.lv} · ${save.draws} packs opened`);
+}
+function savePayload(){
+  let data={};
+  try{data=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch{}
+  return {app:'1in100billion',kind:'save',v:1,exported:new Date().toISOString(),lang:LANG,data};
+}
+function openData(){
+  dataClearArmed=false;
+  openDialog(TXT('存档数据','Save data'),`<p class="gift-lead">${TXT('换浏览器、换设备时，用这里把存档搬过去。','Move your collection between browsers or devices.')}</p><p class="data-summary">${saveSummary()}</p><textarea class="gift-input data-box" id="dataBox" rows="3" spellcheck="false" placeholder="${TXT('导出的数据会出现在这里；也可以把别处导出的数据粘进来','Exported data shows up here — or paste data from another device')}"></textarea><div class="share-actions"><button type="button" class="claim" data-data="export">${TXT('导出并复制','Export & copy')}</button><button type="button" class="claim" data-data="download">${TXT('下载文件','Download')}</button></div><div class="share-actions"><button type="button" class="claim" data-data="import">${TXT('导入这份数据','Import this data')}</button><button type="button" class="claim" data-data="pick">${TXT('选择文件','Choose file')}</button></div><div class="share-actions"><button type="button" class="claim danger" id="dataClear" data-data="clear">${TXT('清除数据','Clear data')}</button></div><p class="gift-message" id="dataMessage" role="status"></p><input type="file" id="dataFile" accept=".json,.txt,application/json,text/plain" hidden>`);
+}
+function dataSay(text){const el=byId('dataMessage');if(el)el.textContent=text;}
+async function exportToBox(){
+  const text=JSON.stringify(savePayload()),box=byId('dataBox');
+  box.value=text;box.scrollTop=0;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}catch{}
+  if(!ok){box.focus();box.select();try{ok=document.execCommand('copy');}catch{}}
+  dataSay(ok?TXT('已复制到剪贴板，存到云笔记或发给自己就行。','Copied — keep it somewhere safe.'):TXT('复制失败，请手动全选文本框内容复制。','Copy failed — select the text and copy it manually.'));
+}
+function downloadSave(){
+  const text=JSON.stringify(savePayload()),blob=new Blob([text],{type:'application/json'});
+  const d=new Date(),pad=n=>String(n).padStart(2,'0');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`100bcards-save-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  dataSay(TXT('文件已开始下载。','Download started.'));
+}
+function applyImported(text){
+  let obj;
+  try{obj=JSON.parse(String(text).trim());}catch{dataSay(TXT('这不是有效的存档数据（JSON 解析失败）。','That is not valid save data (JSON parse failed).'));return false;}
+  const data=obj&&obj.kind==='save'&&obj.data?obj.data:obj;
+  if(!data||typeof data!=='object'||Array.isArray(data)){dataSay(TXT('这不是有效的存档数据。','That is not valid save data.'));return false;}
+  if(!Array.isArray(data.keys)&&!data.level&&!data.packs){dataSay(TXT('这份数据里没有卡片/等级信息。','This data has no cards or level in it.'));return false;}
+  try{localStorage.setItem(STORE,JSON.stringify(data));}catch{dataSay(TXT('写入失败，浏览器可能禁止了本地存储。','Could not write — this browser blocked local storage.'));return false;}
+  dataSay(TXT('导入成功，正在重新载入…','Imported — reloading…'));
+  setTimeout(()=>location.reload(),650);
+  return true;
+}
+dialog.addEventListener('click',event=>{
+  const button=event.target.closest('[data-data]');
+  if(!button)return;
+  const action=button.dataset.data;
+  if(action==='export'){exportToBox();return;}
+  if(action==='download'){downloadSave();return;}
+  if(action==='pick'){byId('dataFile').click();return;}
+  if(action==='import'){applyImported(byId('dataBox').value);return;}
+  if(action==='clear'){
+    if(!dataClearArmed){
+      dataClearArmed=true;
+      button.classList.add('armed');
+      button.textContent=TXT('再点一次确认清除','Tap again to erase');
+      dataSay(TXT('清除会删掉全部卡片、等级和进度，且无法恢复。','This erases every card, level and bit of progress. It cannot be undone.'));
+      return;
+    }
+    try{localStorage.removeItem(STORE);}catch{}
+    dataSay(TXT('已清除，正在重新载入…','Cleared — reloading…'));
+    setTimeout(()=>location.reload(),500);
+  }
+});
+dialog.addEventListener('change',event=>{
+  if(event.target.id!=='dataFile')return;
+  const file=event.target.files?.[0];
+  event.target.value='';
+  if(!file)return;
+  file.text().then(text=>applyImported(text)).catch(()=>dataSay(TXT('读取文件失败。','Could not read that file.')));
+});
+byId('dataButton').addEventListener('click',()=>{sfx('nav');openData();});
+paintDataButton();
 byId('langButton').addEventListener('click',()=>{
   sfx('nav');
   openDialog('语言',`<div class="lang-list">${LANGS.map(([code,name])=>`<button type="button" class="lang-item${code===LANG?' on':''}" data-lang="${code}" lang="${code}">${name}</button>`).join('')}</div>`);
