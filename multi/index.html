@@ -11931,7 +11931,7 @@ const tabIds={home:'homeButton',binder:'binderButton',trophy:'trophyButton',mark
 const tabScroll={home:0,binder:0,trophy:0,market:0};
 function updateSharedDock(target){
   const isTab=Object.prototype.hasOwnProperty.call(tabIds,target);
-  document.documentElement.classList.toggle('tab-layout',isTab);
+  document.documentElement.classList.toggle('tab-layout',isTab||target==='multi');
   sharedDock.hidden=!isTab;
   for(const [key,id] of Object.entries(tabIds)){
     const button=byId(id),active=key===target;
