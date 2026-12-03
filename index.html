@@ -1243,7 +1243,7 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
 .dialog-body .data-box{height:auto;min-height:70px;max-height:150px;font:600 11.5px/1.55 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;resize:vertical;overflow:auto;word-break:break-all}
 .dialog-body .claim.danger{background:linear-gradient(180deg,#b0443a,#7d2a22);box-shadow:inset 0 0 0 1px #ffb4a866,inset 0 1px 0 #ffffff26}
 .dialog-body .claim.danger.armed{background:linear-gradient(180deg,#d24a3d,#93271e);animation:none}
-</style>
+.dialog-body p a{color:#8a5a1c;text-decoration:underline;text-underline-offset:2px;font-weight:700}</style>
 
 
 </head>
@@ -13939,11 +13939,13 @@ const ABOUT_INFO={
   zh:{title:'说明',
     body:['<b>1 in 100 Billion · 1000亿分之一</b>：从地球历史上的所有人类中抽一张卡，看看这一次你会是谁。',
       '开包、抽卡、图鉴、奖杯、市场和礼物都在浏览器里直接完成，不需要账号，也不连接服务器；卡片、进度和语言选择都保存在这台设备上。',
-      '市场里的卡包随时都能领取，礼物不限量。']},
+      '市场里的卡包随时都能领取，礼物不限量。',
+      '喜欢的话请到 <a href="https://github.com/eric-thy/100bcards" target="_blank" rel="noopener">GitHub 仓库</a> 点个 Star——这是对作者最大的肯定。']},
   en:{title:'Notes',
     body:['<b>1 in 100 Billion</b> — draw one person from every human who ever lived, and see who you get.',
       'Packs, cards, the collection, trophies, the market and gifts all run right in the browser. No account and no server; cards, progress and language stay on this device.',
-      'Every pack in the market can be claimed at any time, and gifts are unlimited.']},
+      'Every pack in the market can be claimed at any time, and gifts are unlimited.',
+      'If you enjoy it, a <a href="https://github.com/eric-thy/100bcards" target="_blank" rel="noopener">star on GitHub</a> means the world to the author.']},
 };
 function showAbout(){
   const info=ABOUT_INFO[LANG==='en'?'en':'zh'];
