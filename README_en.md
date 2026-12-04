@@ -8,7 +8,7 @@ Draw one person from every human who ever lived — and see who you get.
 
 | Edition | Live | Notes |
 | --- | --- | --- |
-| New | <https://eric-thy.github.io/100bcards/> | every pack kind sits on the market shelf, claim any time with no limit; gifts unlimited |
+| Unlimited | <https://eric-thy.github.io/100bcards/> | every pack kind sits on the market shelf, claim any time with no limit; gifts unlimited |
 | Original | <https://eric-thy.github.io/100bcards/original/> | the market restocks on a timer, three gifts a day |
 | Multi-draw | <https://eric-thy.github.io/100bcards/multi/> | pick single or multi draws on the home screen (up to ten, capped by stock); a switch at the bottom turns multi-draw off |
 
