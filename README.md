@@ -8,9 +8,9 @@
 
 | 版本 | 在线地址 | 说明 |
 | --- | --- | --- |
-| 无限制版 | <https://eric-thy.github.io/100bcards/> | 市场把所有卡包摆在一起，随时领取、不限次数；礼物不限量 |
+| 新版 | <https://eric-thy.github.io/100bcards/> | 市场把所有卡包摆在一起，随时领取、不限次数；礼物不限量 |
 | 原版 | <https://eric-thy.github.io/100bcards/original/> | 市场按时间轮换货架，礼物每日有上限 |
-| 连抽版 | <https://eric-thy.github.io/100bcards/multi/> | 首页可选单抽 / 连抽（最多十连，按卡包余量），底部开关可关掉连抽，回到无限制版玩法 |
+| 连抽版 | <https://eric-thy.github.io/100bcards/multi/> | 首页可选单抽 / 连抽（最多十连，按卡包余量），底部开关可关掉连抽回到新版玩法 |
 
 ## 功能
 
